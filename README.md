@@ -34,4 +34,6 @@ Fixture’daki iki imza rolü P-256 eğitim anahtarlarıyla ayrılmıştır. Tes
 
 Prova tek makine, tek platform ve sentetik veri kapsamındadır. Mavi ve yeşil aynı koşunun volume’ünü kullandı. İki kaydın tekrar okunması bu veri sürekliliğini gösterir. Üretim, Kubernetes, canlı registry, dağıtık trafik ve yedekten dönüş bu provanın kapsamı dışındadır.
 
-Bu kaynak kopyası için bir açık kaynak lisansı seçilmedi.
+## Lisans
+
+MIT. Ayrıntı için [LICENSE](LICENSE) dosyasına bakın. Bağımlılıklar (`@sigstore/*`) kendi lisanslarıyla dağıtılır.
