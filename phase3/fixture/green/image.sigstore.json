@@ -1,0 +1,16 @@
+{
+  "mediaType": "application/vnd.dev.sigstore.bundle+json;version=0.2",
+  "verificationMaterial": {
+    "publicKey": {
+      "hint": "parcel-note-publisher"
+    },
+    "timestampVerificationData": {}
+  },
+  "messageSignature": {
+    "messageDigest": {
+      "algorithm": "SHA2_256",
+      "digest": "Zpu5VWvd3HOfDWq1BLyFiKyqmv40f1RhgskDp3gtvqg="
+    },
+    "signature": "MEYCIQD8ZmhlB+4qwtFDqN8ITydNCfKOcGpCcOLwhv+17TDsMwIhANH7Lztj0INbZhubhglcoWBHHTE/4ZaM0OaxXU3xMv5D"
+  }
+}

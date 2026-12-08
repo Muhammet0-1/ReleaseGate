@@ -1,0 +1,1 @@
+{"manifests":[{"annotations":{"org.opencontainers.image.ref.name":"candidate"},"digest":"sha256:e5f3c66b2640cf9b8f62de683cf4d407943aa733b180da73b5fb5807e5c109a4","mediaType":"application/vnd.oci.image.manifest.v1+json","size":399}],"mediaType":"application/vnd.oci.image.index.v1+json","schemaVersion":2}

@@ -1,0 +1,1 @@
+{"architecture":"amd64","config":{"Entrypoint":["/parcel-api"],"Env":["PARCEL_EDITION=green"],"Labels":{"io.releasegate.edition":"green","io.releasegate.project":"phase3"},"User":"65532:65532"},"os":"linux","rootfs":{"diff_ids":["sha256:0802a8a1b9e7a8fc5419c2aa03b53561a8e69506e08e464ab1df1a66b8f188c5"],"type":"layers"}}

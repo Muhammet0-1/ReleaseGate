@@ -1,0 +1,1 @@
+{"architecture":"amd64","config":{"Entrypoint":["/parcel-note"],"Env":["PARCEL_EDITION=green"]},"os":"linux","rootfs":{"diff_ids":["sha256:b047fd3f525ad40552115bf19e02562c3c99a2fa4cf7ed2be2277f5664eb95a4"],"type":"layers"}}

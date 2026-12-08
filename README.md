@@ -1,5 +1,7 @@
 # Release Gate
 
+[![CI](https://github.com/Muhammet0-1/ReleaseGate/actions/workflows/ci.yml/badge.svg)](https://github.com/Muhammet0-1/ReleaseGate/actions/workflows/ci.yml)
+
 Release Gate, imzalı OCI imajından trafiği alan Docker konteynerine kadar aynı sürümün izlendiğini denetleyen bir yerel sürüm kabul kapısıdır. `parcel-note` adlı sentetik servisle terfi, güncel politikaya göre geri dönüş ve veri sürekliliği prova edilir.
 
 Faz 3’ün 23 Kasım 2026 UTC tarihli yerel Docker provasında **5/5 senaryo** ve **11 konteyner** kaydedildi. Geliştirme koşusunda ayrıca **78/78 regresyon testi** geçti. Docker provası ayrı bir koşuydu. [Faz 3 seçili kanıtları](docs/evidence/phase3-summary.json)
@@ -24,7 +26,28 @@ Faz 3’ün 23 Kasım 2026 UTC tarihli yerel Docker provasında **5/5 senaryo** 
 
 ## Bu deponun kapsamı
 
-Bu kopyada doğrulayıcı, Docker denetleyicisi, sentetik test kaynakları ve kayıttan seçilmiş kanıt özeti bulunur. Hazır OCI blob’ları, test korpusu, imzalı fixture’lar ve ham koşu günlükleri ayrı tutulur. Bu yüzden bu depoyu tek başına klonlamak, regresyon paketini veya Docker provasını çalıştırmak için yeterli değildir. Kaydedilmiş sonuçlar, gerekli fixture’ları içeren ayrı geliştirme ortamına aittir.
+Depoda doğrulayıcı, Docker denetleyicisi, sentetik test kaynakları, kayıttan seçilmiş kanıt özeti ve regresyon paketinin ihtiyaç duyduğu **sentetik, imzalı fixture'lar** (`fixtures/candidate`, `phase3/fixture`, `test/variants.json`) bulunur. Fixture'lar yalnız açık eğitim doğrulama anahtarları içerir; özel anahtar yoktur. Ham koşu günlükleri depoya eklenmez.
+
+### Hızlı başlangıç
+
+```sh
+git clone https://github.com/Muhammet0-1/ReleaseGate
+cd ReleaseGate
+npm install
+npm test          # 78 regresyon testi, Docker gerekmez
+node demo.cjs     # Faz 1 karar kapısı demosu
+```
+
+Regresyon paketi Docker Engine'i taklit eden testlerle çalışır ve her push'ta GitHub Actions'ta koşar. Gerçek Docker provası (`phase3/rehearse.cjs`) ayrıca Linux Docker Engine ister ve CI'de çalıştırılmaz.
+
+### Klasör yapısı
+
+| Klasör | Faz | İçerik |
+| --- | --- | --- |
+| `gate.cjs`, `lib/`, `policy/`, `fixtures/` | Faz 1 | İmza, köken beyanı ve politika ile sürüm kararı |
+| `phase2/` | Faz 2 | Yerel süreçlerle mavi/yeşil terfi ve geri dönüş provası |
+| `phase3/` | Faz 3 | Docker konteynerine bağlanan imaj kimliği ve gerçek Engine provası |
+| `test/` | Hepsi | Üç fazın regresyon testleri |
 
 Geliştirme ortamında Node.js, `@sigstore/verify` 4.1.0 ve `@sigstore/bundle` 5.0.0 kullanıldı. Fixture üretimi ayrıca `@sigstore/sign` 5.0.0 ve yerel derleme araçları gerektirir. Docker provası Linux Engine, Python 3, tar ve özel çalışma dizininde Unix soketi ister. Kaydedilmiş kurulum Linux `amd64`, Docker Engine `29.10.0` ve containerd imaj deposudur. Denetleyici içindeki `prepare` ve `preflight` adımları sırasıyla kanıt bağını ve yerel Engine önkoşullarını kontrol eder.
 
